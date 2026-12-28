@@ -1,0 +1,12 @@
+export const metadata = {
+  title: 'Last Hope Roleplay - Whitelist',
+  description: 'Pendaftaran karakter whitelist Last Hope Roleplay',
+};
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="id">
+      <body>{children}</body>
+    </html>
+  );
+}
