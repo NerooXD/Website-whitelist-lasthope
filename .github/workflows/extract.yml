@@ -1,8 +1,11 @@
 
-name: Extract ZIP
+name: Extract LastHope ZIP
 
 on:
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   extract:
@@ -14,15 +17,12 @@ jobs:
 
       - name: Extract ZIP
         run: |
-          unzip -o "*.zip" -d extracted
+          unzip -o lasthope-vercel.zip -d .
 
-      - name: Create lasthope-vercel.zip
+      - name: Commit Extracted Files
         run: |
-          cd extracted
-          zip -r ../lasthope-vercel.zip .
-
-      - name: Upload Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: lasthope-vercel
-          path: lasthope-vercel.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Extract LastHope website files"
+          git push
