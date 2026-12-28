@@ -1,0 +1,28 @@
+
+name: Extract ZIP
+
+on:
+  workflow_dispatch:
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Extract ZIP
+        run: |
+          unzip -o "*.zip" -d extracted
+
+      - name: Create lasthope-vercel.zip
+        run: |
+          cd extracted
+          zip -r ../lasthope-vercel.zip .
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: lasthope-vercel
+          path: lasthope-vercel.zip
